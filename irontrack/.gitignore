@@ -1,0 +1,17 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/
+
+# Backend (Java / Spring Boot)
+backend/target/
+*.class
+*.log
+
+# Secretos y configuración local
+.env
+*.env.local
+application-local.properties
