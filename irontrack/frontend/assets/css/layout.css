@@ -1,7 +1,7 @@
-﻿/* ===== Sidebar (escritorio) ===== */
+/* ===== Sidebar (escritorio) ===== */
 .sidebar {
   position: fixed; inset: 0 auto 0 0; width: 248px; z-index: 20;
-  background: rgba(21, 21, 23, .82); border-right: 1px solid var(--border);
+  background: rgba(23, 23, 26, .94); border-right: 1px solid var(--border);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   display: flex; flex-direction: column; padding: 24px 16px;
 }
@@ -62,7 +62,7 @@
   .bn-train {
     margin-top: -26px; justify-self: center; width: 60px; height: 60px; border-radius: 50%;
     background: var(--accent); color: #fff; display: grid; place-items: center;
-    box-shadow: 0 6px 20px rgba(255, 77, 26, .4); border: 4px solid var(--bg);
+    box-shadow: 0 6px 20px rgba(228, 105, 58, .35); border: 4px solid var(--bg);
     transition: transform .15s var(--ease);
   }
   .bn-train:active { transform: scale(.94); }
@@ -76,21 +76,21 @@
 .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bg-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.bg-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(110px); opacity: .32; will-change: transform; }
-.bg-glow.g1 { background: #FF4D1A; left: -20vmax; top: -22vmax; animation: glowA 26s ease-in-out infinite alternate; }
-.bg-glow.g2 { background: #B3140A; right: -24vmax; bottom: -26vmax; opacity: .36; animation: glowB 32s ease-in-out infinite alternate; }
+.bg-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(120px); opacity: .10; will-change: transform; }
+.bg-glow.g1 { background: #E4693A; left: -20vmax; top: -22vmax; animation: glowA 26s ease-in-out infinite alternate; }
+.bg-glow.g2 { background: #8A3B22; right: -24vmax; bottom: -26vmax; opacity: .12; animation: glowB 32s ease-in-out infinite alternate; }
 
 .bg-grid {
   position: absolute; inset: 0; background-size: 56px 56px;
-  background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
   -webkit-mask-image: radial-gradient(ellipse at 50% 25%, #000 15%, transparent 78%);
   mask-image: radial-gradient(ellipse at 50% 25%, #000 15%, transparent 78%);
 }
 
-.bg-ico { position: absolute; color: var(--accent); opacity: .13; will-change: transform; animation: drift 50s ease-in-out infinite alternate; }
+.bg-ico { position: absolute; color: var(--accent); opacity: .05; will-change: transform; animation: drift 50s ease-in-out infinite alternate; }
 .bg-ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.bg-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .6) 100%); }
+.bg-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .35) 100%); }
 
 @keyframes glowA { from { transform: translate(0, 0) scale(1); } to { transform: translate(18vmax, 14vmax) scale(1.25); } }
 @keyframes glowB { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(-16vmax, -12vmax) scale(.9); } }
@@ -102,6 +102,6 @@
 .bg-layer.still .bg-glow, .bg-layer.still .bg-ico { animation: none; }
 
 @media (max-width: 900px) {
-  .bg-glow { filter: blur(70px); opacity: .18; }
-  .bg-ico { opacity: .1; }
+  .bg-glow { filter: blur(80px); opacity: .08; }
+  .bg-ico { opacity: .04; }
 }

@@ -41,8 +41,8 @@ IT.background = (function () {
 
     const make = randomY => ({
       x: Math.random() * W, y: randomY ? Math.random() * H : H + 10,
-      r: Math.random() * 1.8 + 0.5, vy: -(Math.random() * 0.35 + 0.12), vx: (Math.random() - 0.5) * 0.15,
-      a: Math.random() * 0.5 + 0.2, ph: Math.random() * 6.28, hot: Math.random() < 0.65, g: 70 + Math.random() * 60
+      r: Math.random() * 1.3 + 0.4, vy: -(Math.random() * 0.35 + 0.12), vx: (Math.random() - 0.5) * 0.15,
+      a: Math.random() * 0.25 + 0.1, ph: Math.random() * 6.28, hot: Math.random() < 0.65, g: 95 + Math.random() * 40
     });
 
     function resize() {
@@ -50,7 +50,7 @@ IT.background = (function () {
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = W < 700 ? 26 : 60;
+      const n = W < 700 ? 12 : 28;
       while (parts.length < n) parts.push(make(true));
       parts.length = n;
       if (!animate) draw();
@@ -61,7 +61,7 @@ IT.background = (function () {
       for (const p of parts) {
         const tw = 0.6 + 0.4 * Math.sin(p.ph * 3);
         ctx.beginPath();
-        ctx.fillStyle = p.hot ? 'rgba(255,' + Math.round(p.g) + ',26,' + (p.a * tw).toFixed(3) + ')' : 'rgba(255,255,255,' + (p.a * tw * 0.45).toFixed(3) + ')';
+        ctx.fillStyle = p.hot ? 'rgba(228,' + Math.round(p.g) + ',58,' + (p.a * tw).toFixed(3) + ')' : 'rgba(255,255,255,' + (p.a * tw * 0.45).toFixed(3) + ')';
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
       }

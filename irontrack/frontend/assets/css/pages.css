@@ -128,8 +128,8 @@ summary:hover { color: var(--text); }
 /* ===== Frecuencia (heatmap) ===== */
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 4px; }
 .heat i { aspect-ratio: 1; min-width: 12px; border-radius: 3px; background: var(--surface-2); }
-.heat i.l1 { background: rgba(255, 77, 26, .35); }
-.heat i.l2 { background: rgba(255, 77, 26, .65); }
+.heat i.l1 { background: rgba(228, 105, 58, .35); }
+.heat i.l2 { background: rgba(228, 105, 58, .65); }
 .heat i.l3 { background: var(--accent); }
 .heat-legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 10px; }
 
