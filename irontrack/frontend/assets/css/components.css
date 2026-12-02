@@ -1,6 +1,7 @@
 /* ===== Tarjetas ===== */
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  background: rgba(21, 21, 23, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
 }
 .card.hoverable:hover { border-color: rgba(255, 77, 26, .5); box-shadow: 0 0 0 1px rgba(255, 77, 26, .15), 0 8px 24px rgba(0, 0, 0, .35); }
