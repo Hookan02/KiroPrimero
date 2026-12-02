@@ -7,6 +7,15 @@ IT.planWizard = {
     const S = { step: 0, goal: null, level: null, days: 4, minutes: 60, equip: 'gym', focus: [], plan: null, name: '' };
     const TOTAL = 5;
     const P = IT.planner;
+    // Atajos de enfoque: rellenan las zonas por ti. "Equilibrado" no prioriza ninguna.
+    const PRESETS = [
+      { id: 'gp', label: 'Glúteos y piernas', zones: ['Glúteos', 'Piernas'] },
+      { id: 'torso', label: 'Pecho y espalda', zones: ['Pecho', 'Espalda'] },
+      { id: 'brazos', label: 'Brazos', zones: ['Bíceps', 'Tríceps'] },
+      { id: 'hombros', label: 'Hombros y abdomen', zones: ['Hombros', 'Abdomen'] },
+      { id: 'core', label: 'Abdomen y core', zones: ['Abdomen'] },
+      { id: 'eq', label: 'Equilibrado (todo por igual)', zones: [] }
+    ];
     const m = IT.modal.open({ title: 'Crear plan con asistente', wide: true, html: '<div id="pw"></div>' });
     const box = IT.$('#pw', m.body);
 
@@ -37,10 +46,13 @@ IT.planWizard = {
           opt('equip', 'casa', 'En casa', 'Mancuernas y peso corporal, sin máquinas.', S.equip === 'casa') + '</div>';
       }
       if (S.step === 3) {
+        const same = list => list.length === S.focus.length && list.every(x => S.focus.indexOf(x) !== -1);
         return '<h3 class="pw-q">¿Qué quieres trabajar con más intensidad?</h3>' +
-          '<p class="hint">Elige hasta 2 zonas. Las entrenaremos más veces por semana, con una serie extra y al principio de cada sesión.</p><div class="chips">' +
-          Object.keys(P.FOCUS).map(k => chip('focus', k, k, S.focus.indexOf(k) !== -1)).join('') +
-          chip('focus', '__none', 'Todo por igual', S.focus.length === 0) + '</div>';
+          '<p class="hint">Las zonas que elijas se entrenan más veces por semana, con una serie extra y al principio de cada sesión.</p>' +
+          '<p class="field-label" style="margin-bottom:8px">Atajos</p><div class="chips" style="margin-bottom:18px">' +
+          PRESETS.map(p => chip('preset', p.id, p.label, same(p.zones))).join('') + '</div>' +
+          '<p class="field-label" style="margin-bottom:8px">O elige tú hasta 2 zonas</p><div class="chips">' +
+          Object.keys(P.FOCUS).map(k => chip('focus', k, k, S.focus.indexOf(k) !== -1)).join('') + '</div>';
       }
       const plan = S.plan;
       return '<h3 class="pw-q">Tu plan</h3>' +
@@ -50,7 +62,8 @@ IT.planWizard = {
             const ex = IT.exById(i.exId);
             return '<li><span>' + IT.esc(ex.name) + (i.priority ? ' <span class="badge">Prioridad</span>' : '') + '</span><span>' + i.sets + ' × ' + i.range + '</span></li>';
           }).join('') + '</ul></section>').join('') + '</div>' +
-        '<details><summary>Ver guía del plan</summary><ul class="guide-list">' + plan.guide.map(l => '<li>' + IT.esc(l) + '</li>').join('') + '</ul></details>';
+        '<details><summary>Ver guía del plan</summary><ul class="guide-list">' + plan.guide.map(l => '<li>' + IT.esc(l) + '</li>').join('') + '</ul></details>' +
+        '<p class="hint" style="margin-top:14px">Plan orientativo para personas sanas. Si estás embarazada o en posparto, o tienes lesiones o alguna condición médica, consúltalo con un profesional antes de empezar.</p>';
     }
 
     function paint() {
@@ -91,6 +104,7 @@ IT.planWizard = {
         const g = o.dataset.group, v = o.dataset.value;
         if (g === 'goal' || g === 'level' || g === 'equip') S[g] = v;
         if (g === 'days' || g === 'minutes') S[g] = Number(v);
+        if (g === 'preset') S.focus = PRESETS.filter(p => p.id === v)[0].zones.slice();
         if (g === 'focus') {
           if (v === '__none') S.focus = [];
           else if (S.focus.indexOf(v) !== -1) S.focus = S.focus.filter(x => x !== v);

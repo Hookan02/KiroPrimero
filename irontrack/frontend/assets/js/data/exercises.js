@@ -63,7 +63,14 @@ IT.slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowe
     ['Tríceps', 'Extensión de tríceps con mancuerna', 'Una mancuerna', '3x10-15', 'Con una mancuerna en una mano sobre la cabeza, baja detrás de la nuca doblando el codo y extiende para subir. Repite con el otro brazo.'],
     ['Piernas', 'Sentadilla goblet', 'Una mancuerna o pesa rusa', '3x10-15', 'Sujeta una mancuerna contra el pecho y baja en sentadilla con la espalda recta. Muy buena para aprender el patrón de sentadilla.'],
     ['Glúteos', 'Puente de glúteo a una pierna', 'Esterilla', '3x10-15', 'Como el puente de glúteo, pero con una pierna elevada. Empuja con el talón de la otra y aprieta el glúteo arriba.'],
-    ['Abdomen', 'Crunch abdominal', 'Esterilla', '3x15-20', 'Tumbado con las rodillas dobladas, eleva los hombros del suelo contrayendo el abdomen y baja despacio sin tirar del cuello.']
+    ['Abdomen', 'Crunch abdominal', 'Esterilla', '3x15-20', 'Tumbado con las rodillas dobladas, eleva los hombros del suelo contrayendo el abdomen y baja despacio sin tirar del cuello.'],
+
+    // Más variedad para glúteos y piernas
+    ['Glúteos', 'Sentadilla sumo con mancuerna', 'Una mancuerna', '3x10-15', 'Con los pies bien abiertos y las puntas hacia fuera, sujeta una mancuerna entre las piernas y baja en sentadilla. Trabaja glúteos y la cara interna del muslo.'],
+    ['Piernas', 'Subida al banco', 'Mancuernas y banco o escalón', '3x8-12', 'Sube a un banco o escalón empujando con la pierna de arriba, sin impulsarte con la de abajo, y baja con control. Alterna las piernas.'],
+    ['Glúteos', 'Patada de glúteo en cuadrupedia', 'Esterilla', '3x12-15', 'A cuatro apoyos, lleva una pierna hacia atrás y arriba apretando el glúteo, y vuelve sin apoyar la rodilla. Repite y cambia de pierna.'],
+    ['Piernas', 'Peso muerto a una pierna', 'Mancuerna o pesa rusa', '3x8-12', 'De pie sobre una pierna, inclina el torso hacia delante llevando la otra pierna hacia atrás con la espalda recta, y vuelve a subir. Trabaja femoral, glúteo y equilibrio.'],
+    ['Glúteos', 'Puente de glúteo con barra', 'Barra', '3x8-12', 'Tumbado con la barra sobre la cadera (con una almohadilla), empuja con los talones y eleva la cadera hasta alinear el cuerpo. Aprieta los glúteos arriba.']
   ];
 
   IT.exercises = raw.map(r => {

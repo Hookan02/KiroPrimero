@@ -47,16 +47,16 @@ IT.planner = (function () {
     hombros_p: { gym: ['pajaros', 'face-pull'], casa: ['pajaros', 'elevaciones-laterales'] },
     biceps: { gym: ['curl-con-barra', 'curl-inclinado', 'curl-martillo', 'curl-predicador', 'curl-en-polea'], casa: ['curl-con-mancuernas', 'curl-martillo', 'curl-inclinado'] },
     triceps: { gym: ['extension-en-polea', 'press-frances', 'fondos-en-banco', 'patada-de-triceps', 'press-cerrado'], casa: ['extension-de-triceps-con-mancuerna', 'fondos-en-banco', 'patada-de-triceps'] },
-    piernas_c: { gym: ['sentadilla', 'prensa-de-piernas', 'zancadas'], casa: ['sentadilla-goblet', 'zancadas', 'sentadilla-bulgara'] },
-    piernas_a: { gym: ['peso-muerto-rumano', 'curl-femoral'], casa: ['peso-muerto-rumano', 'puente-de-gluteo-a-una-pierna'] },
-    cuads: { gym: ['extension-de-cuadriceps', 'prensa-de-piernas', 'zancadas'], casa: ['sentadilla-bulgara', 'zancadas', 'sentadilla-goblet'] },
-    gluteos: { gym: ['hip-thrust', 'sentadilla-bulgara', 'patada-de-gluteo-en-polea', 'abduccion-en-maquina'], casa: ['puente-de-gluteo', 'puente-de-gluteo-a-una-pierna', 'sentadilla-bulgara'] },
+    piernas_c: { gym: ['sentadilla', 'prensa-de-piernas', 'zancadas', 'subida-al-banco'], casa: ['sentadilla-goblet', 'zancadas', 'subida-al-banco', 'sentadilla-bulgara'] },
+    piernas_a: { gym: ['peso-muerto-rumano', 'curl-femoral', 'peso-muerto-a-una-pierna'], casa: ['peso-muerto-rumano', 'peso-muerto-a-una-pierna'] },
+    cuads: { gym: ['extension-de-cuadriceps', 'prensa-de-piernas', 'zancadas'], casa: ['subida-al-banco', 'zancadas', 'sentadilla-goblet', 'sentadilla-bulgara'] },
+    gluteos: { gym: ['hip-thrust', 'sentadilla-sumo-con-mancuerna', 'patada-de-gluteo-en-polea', 'puente-de-gluteo-con-barra', 'abduccion-en-maquina', 'sentadilla-bulgara'], casa: ['puente-de-gluteo', 'sentadilla-sumo-con-mancuerna', 'patada-de-gluteo-en-cuadrupedia', 'puente-de-gluteo-a-una-pierna', 'sentadilla-bulgara'] },
     gemelos: { gym: ['elevacion-de-gemelos'], casa: ['elevacion-de-gemelos'] },
     abdomen: { gym: ['crunch-en-polea', 'plancha', 'elevacion-de-piernas', 'giro-ruso', 'rueda-abdominal'], casa: ['plancha', 'crunch-abdominal', 'giro-ruso'] }
   };
 
   // Ejercicios más exigentes: se evitan en el nivel principiante si hay alternativas
-  const HARD = ['dominadas', 'fondos-en-paralelas', 'sentadilla-bulgara', 'rueda-abdominal', 'elevacion-de-piernas', 'press-arnold', 'peso-muerto'];
+  const HARD = ['dominadas', 'fondos-en-paralelas', 'sentadilla-bulgara', 'rueda-abdominal', 'elevacion-de-piernas', 'press-arnold', 'peso-muerto', 'peso-muerto-a-una-pierna'];
 
   // Músculo prioritario -> patrones que lo trabajan y el patrón que se añade si falta frecuencia
   const FOCUS = {
@@ -189,7 +189,7 @@ IT.planner = (function () {
     lines.push('Descanso entre series: unos ' + IT.fmtNum(g.comp.rest / 60) + ' minutos en los ejercicios principales y ' + g.acc.rest + ' segundos en los complementarios.');
     lines.push('Cada 5-6 semanas haz una semana de descarga: usa un 10-15% menos de peso o la mitad de las series.');
     lines.push('Duerme 7-9 horas: es cuando el cuerpo se recupera y progresa.');
-    lines.push('Aviso: es un plan orientativo y general. Si tienes lesiones, dolor o algún problema de salud, consúltalo con un profesional antes de empezar.');
+    lines.push('Aviso de salud: es un plan orientativo y general, pensado para personas sanas. Si estás embarazada o en posparto, o tienes lesiones, dolor, problemas de suelo pélvico, de rodillas o de espalda, o cualquier condición médica, consúltalo con un profesional de la salud antes de empezar. Muchos ejercicios se pueden adaptar. Si algo te duele, para.');
     return lines;
   }
 
