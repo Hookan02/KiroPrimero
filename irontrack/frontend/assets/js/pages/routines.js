@@ -5,16 +5,23 @@ IT.pages.routines = {
 
     c.innerHTML =
       '<header class="page-head"><div><p class="eyebrow">Planificación</p><h1>Rutinas</h1></div>' +
-      '<div class="head-actions"><button class="btn btn-primary" data-act="new">' + IT.icon('plus', 18) + ' Nueva rutina</button></div></header>' +
+      '<div class="head-actions"><button class="btn btn-ghost" data-act="new">' + IT.icon('plus', 18) + ' Nueva rutina</button>' +
+      '<button class="btn btn-primary" data-act="wizard">' + IT.icon('target', 18) + ' Crear plan con asistente</button></div></header>' +
       (list.length ? '<div class="ex-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">' + list.map(card).join('') + '</div>' :
-        '<div class="empty"><h3>Aún no tienes rutinas</h3><p>Crea una rutina por días (por ejemplo Empuje, Tirón y Pierna) y úsala en el modo Entrenar.</p>' +
-        '<button class="btn btn-primary" data-act="new">Crear mi primera rutina</button></div>');
+        '<div class="empty"><h3>Aún no tienes rutinas</h3><p>Deja que el asistente te diseñe un plan según tu objetivo, o crea una rutina a mano por días y úsala en el modo Entrenar.</p>' +
+        '<div class="head-actions" style="justify-content:center"><button class="btn btn-primary" data-act="wizard">Crear plan con asistente</button>' +
+        '<button class="btn btn-ghost" data-act="new">Crear rutina a mano</button></div></div>');
 
     c.onclick = async e => {
       const b = e.target.closest('[data-act]');
       if (!b) return;
       const id = b.dataset.id, a = b.dataset.act;
       if (a === 'new') this.edit();
+      if (a === 'wizard') IT.planWizard.open(() => this.render(c));
+      if (a === 'guide') {
+        const r = IT.db.routines.get(id);
+        IT.modal.open({ title: 'Guía del plan', html: '<ol class="steps">' + r.guide.map(l => '<li>' + IT.esc(l) + '</li>').join('') + '</ol>' });
+      }
       if (a === 'edit') this.edit(IT.db.routines.get(id));
       if (a === 'fav') { const r = IT.db.routines.get(id); IT.db.routines.update(id, { fav: !r.fav }); IT.toast(r.fav ? 'Quitada de favoritas' : 'Añadida a favoritas', 'info'); this.render(c); }
       if (a === 'del') {
@@ -27,9 +34,10 @@ IT.pages.routines = {
       return '<article class="card hoverable"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><h3>' + IT.esc(r.name) + '</h3>' +
         '<button class="icon-btn' + (r.fav ? ' fav' : '') + '" data-act="fav" data-id="' + r.id + '" aria-pressed="' + !!r.fav + '" aria-label="' + (r.fav ? 'Quitar de favoritas' : 'Marcar como favorita') + '">' +
         IT.icon('star', 20).replace('fill="none"', 'fill="' + (r.fav ? 'currentColor' : 'none') + '"') + '</button></div>' +
+        (r.plan ? '<p class="muted" style="font-size:13px;margin-top:4px">' + IT.esc(IT.planner.GOALS[r.plan.goal] ? IT.planner.GOALS[r.plan.goal].short : '') + ' · ' + r.plan.days + ' días · ' + (r.plan.equip === 'gym' ? 'Gimnasio' : 'En casa') + (r.plan.focus && r.plan.focus.length ? ' · Prioridad: ' + IT.esc(r.plan.focus.join(', ')) : '') + '</p>' : '') +
         '<div class="routine-days">' + r.days.map((d, i) => '<div><b>' + IT.esc(d.name) + '</b> · ' + d.items.length + ' ejercicios ' +
           '<button class="btn btn-ghost btn-sm" style="margin-left:6px" data-act="use" data-id="' + r.id + '" data-day="' + i + '" aria-label="Entrenar ' + IT.esc(d.name) + '">' + IT.icon('play', 12) + '</button></div>').join('') + '</div>' +
-        '<div class="routine-actions"><span class="spacer"></span>' +
+        '<div class="routine-actions">' + (r.guide ? '<button class="btn btn-ghost btn-sm" data-act="guide" data-id="' + r.id + '">' + IT.icon('book', 14) + ' Guía</button>' : '') + '<span class="spacer"></span>' +
         '<button class="icon-btn" data-act="edit" data-id="' + r.id + '" aria-label="Editar rutina">' + IT.icon('edit', 18) + '</button>' +
         '<button class="icon-btn danger" data-act="del" data-id="' + r.id + '" aria-label="Eliminar rutina">' + IT.icon('trash', 18) + '</button></div></article>';
     }
@@ -41,7 +49,7 @@ IT.pages.routines = {
     const row = (it) => {
       it = it || {};
       const ex = it.exId ? IT.exById(it.exId) : null;
-      return '<div class="item-row" data-item><select data-f="ex" aria-label="Ejercicio">' + IT.exOptions(it.exId) + '</select>' +
+      return '<div class="item-row" data-item data-rest="' + (it.rest || '') + '" data-range="' + IT.esc(it.range || '') + '" data-priority="' + (it.priority ? '1' : '') + '"><select data-f="ex" aria-label="Ejercicio">' + IT.exOptions(it.exId) + '</select>' +
         '<input type="number" data-f="sets" min="1" max="20" value="' + (it.sets || (ex ? ex.defSets : 3)) + '" aria-label="Series">' +
         '<span class="muted" style="text-align:center">×</span>' +
         '<input type="number" data-f="reps" min="1" max="100" value="' + (it.reps || (ex ? ex.defReps : 10)) + '" aria-label="Repeticiones">' +
@@ -97,7 +105,11 @@ IT.pages.routines = {
         for (const r of IT.$$('[data-item]', d)) {
           const sets = IT.num(IT.$('[data-f=sets]', r).value), reps = IT.num(IT.$('[data-f=reps]', r).value);
           if (!sets || sets < 1 || !reps || reps < 1) { err.textContent = 'Series y repeticiones deben ser al menos 1 (día "' + dn + '").'; return; }
-          items.push({ exId: IT.$('[data-f=ex]', r).value, sets: Math.round(sets), reps: Math.round(reps) });
+          const item = { exId: IT.$('[data-f=ex]', r).value, sets: Math.round(sets), reps: Math.round(reps) };
+          if (r.dataset.rest) item.rest = Number(r.dataset.rest);
+          if (r.dataset.range) item.range = r.dataset.range;
+          if (r.dataset.priority) item.priority = true;
+          items.push(item);
         }
         out.push({ name: dn, items: items });
       }

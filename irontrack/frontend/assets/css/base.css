@@ -1,16 +1,16 @@
 /* ===== Variables y reset ===== */
 :root {
-  --bg: #0F0F11;
-  --surface: #17171A;
-  --surface-2: #202024;
-  --border: #2C2C32;
-  --text: #ECECEE;
+  --bg: #0B0B0C;
+  --surface: #151517;
+  --surface-2: #1E1E21;
+  --border: #2A2A2E;
+  --text: #F2F2F4;
   --muted: #A0A0A8;
-  --accent: #E4693A;
-  --accent-hover: #EE7E52;
-  --accent-soft: rgba(228, 105, 58, .13);
-  --ok: #4CC38A;
-  --danger: #EF5B52;
+  --accent: #FF4D1A;
+  --accent-hover: #FF6A3D;
+  --accent-soft: rgba(255, 77, 26, .12);
+  --ok: #3DDC84;
+  --danger: #FF3B30;
   --radius: 12px;
   --font-display: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

@@ -53,7 +53,17 @@ IT.slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowe
     ['Abdomen', 'Crunch en polea', 'Polea alta con cuerda', '3x10-15', 'De rodillas, flexiona el tronco llevando los codos hacia las rodillas. Redondea la espalda de forma controlada.'],
     ['Abdomen', 'Elevación de piernas', 'Barra o banco', '3x10-15', 'Colgado o tumbado, eleva las piernas sin balancear. Trabaja la parte baja del abdomen.'],
     ['Abdomen', 'Rueda abdominal', 'Rueda abdominal', '3x8-12', 'De rodillas, rueda hacia delante manteniendo el abdomen duro y vuelve sin hundir la zona lumbar.'],
-    ['Abdomen', 'Giro ruso', 'Disco o mancuerna', '3x16-20', 'Sentado con el tronco inclinado, gira de lado a lado llevando el peso de una cadera a la otra.']
+    ['Abdomen', 'Giro ruso', 'Disco o mancuerna', '3x16-20', 'Sentado con el tronco inclinado, gira de lado a lado llevando el peso de una cadera a la otra.'],
+
+    // Ejercicios que se pueden hacer en casa (sin máquinas)
+    ['Pecho', 'Flexiones', 'Peso corporal', '3x8-15', 'Con las manos algo más abiertas que los hombros y el cuerpo en línea recta, baja el pecho hacia el suelo y empuja para subir. No necesita material.'],
+    ['Espalda', 'Superman', 'Esterilla', '3x12-15', 'Tumbado boca abajo, eleva a la vez brazos y piernas del suelo y mantén un segundo. Fortalece la espalda baja y alta sin material.'],
+    ['Hombros', 'Press de hombros con mancuernas', 'Mancuernas', '3x8-12', 'Sentado o de pie, empuja las mancuernas desde la altura de los hombros hasta extender los brazos sobre la cabeza.'],
+    ['Bíceps', 'Curl con mancuernas', 'Mancuernas', '3x8-12', 'De pie, con una mancuerna en cada mano y las palmas hacia delante, flexiona los codos y sube hasta los hombros sin balancear el cuerpo.'],
+    ['Tríceps', 'Extensión de tríceps con mancuerna', 'Una mancuerna', '3x10-15', 'Con una mancuerna en una mano sobre la cabeza, baja detrás de la nuca doblando el codo y extiende para subir. Repite con el otro brazo.'],
+    ['Piernas', 'Sentadilla goblet', 'Una mancuerna o pesa rusa', '3x10-15', 'Sujeta una mancuerna contra el pecho y baja en sentadilla con la espalda recta. Muy buena para aprender el patrón de sentadilla.'],
+    ['Glúteos', 'Puente de glúteo a una pierna', 'Esterilla', '3x10-15', 'Como el puente de glúteo, pero con una pierna elevada. Empuja con el talón de la otra y aprieta el glúteo arriba.'],
+    ['Abdomen', 'Crunch abdominal', 'Esterilla', '3x15-20', 'Tumbado con las rodillas dobladas, eleva los hombros del suelo contrayendo el abdomen y baja despacio sin tirar del cuello.']
   ];
 
   IT.exercises = raw.map(r => {
@@ -63,6 +73,9 @@ IT.slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowe
       defSets: m ? Number(m[1]) : 3, defReps: m ? Number(m[2]) : 10, desc: r[4]
     };
   });
+
+  // Ordenar por grupo muscular (el orden de IT.MUSCLES) para que la biblioteca salga agrupada
+  IT.exercises.sort((a, b) => IT.MUSCLES.indexOf(a.muscle) - IT.MUSCLES.indexOf(b.muscle));
 
   IT.exById = id => IT.exercises.find(e => e.id === id) || null;
   IT.exByName = name => IT.exById(IT.slug(name));

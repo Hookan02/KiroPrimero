@@ -49,7 +49,7 @@ IT.charts = (function () {
     const Y = v => P.t + ih - (ih * (v - min)) / (max - min);
     const id = 'lg' + (++gid);
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + IT.esc(o.label || 'Gráfica de evolución') + '">' +
-      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4693A" stop-opacity=".28"/><stop offset="1" stop-color="#E4693A" stop-opacity="0"/></linearGradient></defs>';
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D1A" stop-opacity=".35"/><stop offset="1" stop-color="#FF4D1A" stop-opacity="0"/></linearGradient></defs>';
     for (let i = 0; i <= 4; i++) {
       const v = min + ((max - min) * i) / 4, y = Y(v);
       s += '<line class="g" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + y + '" y2="' + y + '"/>' +

@@ -1,10 +1,10 @@
 /* ===== Tarjetas ===== */
 .card {
-  background: rgba(23, 23, 26, .95); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  background: rgba(21, 21, 23, .95); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px; transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
 }
-.card.hoverable:hover { border-color: rgba(228, 105, 58, .45); box-shadow: 0 0 0 1px rgba(228, 105, 58, .12), 0 8px 24px rgba(0, 0, 0, .35); }
+.card.hoverable:hover { border-color: rgba(255, 77, 26, .5); box-shadow: 0 0 0 1px rgba(255, 77, 26, .15), 0 8px 24px rgba(0, 0, 0, .35); }
 .card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .card-title h2 { font-size: 22px; }
 .eyebrow { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }

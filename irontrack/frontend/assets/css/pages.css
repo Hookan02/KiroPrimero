@@ -128,8 +128,8 @@ summary:hover { color: var(--text); }
 /* ===== Frecuencia (heatmap) ===== */
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 4px; }
 .heat i { aspect-ratio: 1; min-width: 12px; border-radius: 3px; background: var(--surface-2); }
-.heat i.l1 { background: rgba(228, 105, 58, .35); }
-.heat i.l2 { background: rgba(228, 105, 58, .65); }
+.heat i.l1 { background: rgba(255, 77, 26, .35); }
+.heat i.l2 { background: rgba(255, 77, 26, .65); }
 .heat i.l3 { background: var(--accent); }
 .heat-legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 10px; }
 
@@ -162,3 +162,18 @@ summary:hover { color: var(--text); }
 
 .credits { margin-top: 28px; color: var(--muted); font-size: 12px; }
 .credits a { color: var(--accent); }
+
+/* ===== Asistente de planes ===== */
+.pw-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+.pw-progress .bar { flex: 1; }
+.pw-q { font-size: 24px; margin-bottom: 12px; }
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.opt { text-align: left; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); transition: border-color .15s var(--ease), background .15s var(--ease); }
+.opt:hover { border-color: var(--muted); }
+.opt.active { border-color: var(--accent); background: var(--accent-soft); }
+.opt b { display: block; margin-bottom: 4px; font-size: 16px; }
+.opt span { color: var(--muted); font-size: 14px; }
+.plan-days { display: grid; gap: 12px; margin-bottom: 14px; }
+.plan-day { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--bg); }
+.plan-day h4 { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.guide-list { display: grid; gap: 8px; margin-top: 12px; font-size: 14px; color: var(--muted); list-style: disc; padding-left: 20px; }

@@ -1,7 +1,7 @@
 /* ===== Sidebar (escritorio) ===== */
 .sidebar {
   position: fixed; inset: 0 auto 0 0; width: 248px; z-index: 20;
-  background: rgba(23, 23, 26, .94); border-right: 1px solid var(--border);
+  background: rgba(21, 21, 23, .94); border-right: 1px solid var(--border);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   display: flex; flex-direction: column; padding: 24px 16px;
 }
@@ -62,7 +62,7 @@
   .bn-train {
     margin-top: -26px; justify-self: center; width: 60px; height: 60px; border-radius: 50%;
     background: var(--accent); color: #fff; display: grid; place-items: center;
-    box-shadow: 0 6px 20px rgba(228, 105, 58, .35); border: 4px solid var(--bg);
+    box-shadow: 0 6px 20px rgba(255, 77, 26, .4); border: 4px solid var(--bg);
     transition: transform .15s var(--ease);
   }
   .bn-train:active { transform: scale(.94); }
@@ -77,8 +77,8 @@
 .bg-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 .bg-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(120px); opacity: .10; will-change: transform; }
-.bg-glow.g1 { background: #E4693A; left: -20vmax; top: -22vmax; animation: glowA 26s ease-in-out infinite alternate; }
-.bg-glow.g2 { background: #8A3B22; right: -24vmax; bottom: -26vmax; opacity: .12; animation: glowB 32s ease-in-out infinite alternate; }
+.bg-glow.g1 { background: #FF4D1A; left: -20vmax; top: -22vmax; animation: glowA 26s ease-in-out infinite alternate; }
+.bg-glow.g2 { background: #B3140A; right: -24vmax; bottom: -26vmax; opacity: .12; animation: glowB 32s ease-in-out infinite alternate; }
 
 .bg-grid {
   position: absolute; inset: 0; background-size: 56px 56px;

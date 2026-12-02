@@ -73,7 +73,7 @@ IT.pages.train = {
       name = d.name;
       exercises = d.items.map(it => {
         const ex = IT.exById(it.exId);
-        return { exId: ex.id, name: ex.name, muscle: ex.muscle, rest: this.DEFAULT_REST, sets: Array.from({ length: it.sets }, () => this.newSet(ex.id, it.reps)) };
+        return { exId: ex.id, name: ex.name, muscle: ex.muscle, rest: it.rest || this.DEFAULT_REST, range: it.range || '', priority: !!it.priority, sets: Array.from({ length: it.sets }, () => this.newSet(ex.id, it.reps)) };
       });
     }
     IT.store.set('session', { name: name, startedAt: Date.now(), cur: 0, exercises: exercises, restEnd: null, restTotal: 0 });
@@ -123,7 +123,7 @@ IT.pages.train = {
         '<div class="train-ex-top">' + IT.exAnim(IT.exById(e.exId) || { id: e.exId, name: e.name }, 'mini') +
         '<div><span class="badge">' + IT.esc(e.muscle) + '</span><h2>' + IT.esc(e.name) + '</h2>' +
         '<button class="btn btn-ghost btn-sm" data-act="technique">' + IT.icon('book', 16) + ' Ver técnica</button></div></div>' +
-        '<p class="hint">' + (last ? 'Última vez: ' + IT.fmtNum(last.weight) + ' kg × ' + last.reps : 'Primera vez que registras este ejercicio') + ' · Ejercicio ' + (S.cur + 1) + ' de ' + S.exercises.length + '</p>' +
+        '<p class="hint">' + (e.range ? 'Objetivo: ' + IT.esc(e.range) + (/s$/.test(e.range) ? '' : ' reps') + ' · ' : '') + (last ? 'Última vez: ' + IT.fmtNum(last.weight) + ' kg × ' + last.reps : 'Primera vez que registras este ejercicio') + ' · Ejercicio ' + (S.cur + 1) + ' de ' + S.exercises.length + '</p>' +
         '<div class="set-head"><span>#</span><span>Peso (kg)</span><span>Reps</span><span></span></div>' +
         e.sets.map((s, i) => '<div class="set-row' + (s.done ? ' done' : '') + '" data-i="' + i + '"><span class="set-n">' + (i + 1) + '</span>' +
           '<input type="number" inputmode="decimal" step="0.5" min="0" data-f="weight" value="' + s.weight + '" aria-label="Peso de la serie ' + (i + 1) + '">' +
