@@ -120,7 +120,9 @@ IT.pages.train = {
       }
       const last = IT.analytics.last(e.exId);
       box.innerHTML =
-        '<span class="badge">' + IT.esc(e.muscle) + '</span><h2>' + IT.esc(e.name) + '</h2>' +
+        '<div class="train-ex-top">' + IT.exAnim(IT.exById(e.exId) || { id: e.exId, name: e.name }, 'mini') +
+        '<div><span class="badge">' + IT.esc(e.muscle) + '</span><h2>' + IT.esc(e.name) + '</h2>' +
+        '<button class="btn btn-ghost btn-sm" data-act="technique">' + IT.icon('book', 16) + ' Ver técnica</button></div></div>' +
         '<p class="hint">' + (last ? 'Última vez: ' + IT.fmtNum(last.weight) + ' kg × ' + last.reps : 'Primera vez que registras este ejercicio') + ' · Ejercicio ' + (S.cur + 1) + ' de ' + S.exercises.length + '</p>' +
         '<div class="set-head"><span>#</span><span>Peso (kg)</span><span>Reps</span><span></span></div>' +
         e.sets.map((s, i) => '<div class="set-row' + (s.done ? ' done' : '') + '" data-i="' + i + '"><span class="set-n">' + (i + 1) + '</span>' +
@@ -188,6 +190,7 @@ IT.pages.train = {
         } else { S.restEnd = null; }
         save(); full(); tick();
       }
+      else if (act === 'technique' && ex) { IT.pages.exercises.detail(ex.exId); }
       else if (act === 'addset' && ex) { const l = ex.sets[ex.sets.length - 1]; ex.sets.push({ weight: l ? l.weight : 0, reps: l ? l.reps : 10, done: false }); save(); paintEx(); paintDots(); }
       else if (act === 'rmset' && ex && ex.sets.length > 1) { ex.sets.pop(); save(); paintEx(); paintDots(); }
       else if (act === 'restplus' && ex) { ex.rest = Math.min(600, ex.rest + 15); save(); paintEx(); }
