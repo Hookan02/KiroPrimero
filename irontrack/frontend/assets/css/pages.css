@@ -87,13 +87,13 @@ summary:hover { color: var(--text); }
 .ex-dots { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
 .ex-dot { flex-shrink: 0; min-width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); color: var(--muted); font-weight: 600; display: grid; place-items: center; padding: 0 10px; }
 .ex-dot.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.ex-dot.done { color: var(--ok); border-color: rgba(61, 220, 132, .4); }
+.ex-dot.done { color: var(--ok); border-color: rgba(var(--ok-rgb), .4); }
 .train-ex h2 { font-size: 30px; margin: 4px 0; }
 .hint { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
 .set-head, .set-row { display: grid; grid-template-columns: 32px 1fr 1fr 64px; gap: 10px; align-items: center; }
 .set-head { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
 .set-row { margin-bottom: 10px; padding: 8px; border-radius: 12px; border: 1px solid transparent; transition: background .2s, border-color .2s; }
-.set-row.done { background: rgba(61, 220, 132, .07); border-color: rgba(61, 220, 132, .3); }
+.set-row.done { background: rgba(var(--ok-rgb), .07); border-color: rgba(var(--ok-rgb), .3); }
 .set-n { font-family: var(--font-display); font-size: 22px; color: var(--muted); text-align: center; }
 .set-row input { font-size: 20px; font-weight: 600; text-align: center; min-height: 54px; }
 .set-check { height: 54px; border-radius: 12px; border: 2px solid var(--border); display: grid; place-items: center; color: var(--muted); transition: all .15s var(--ease); }
@@ -104,7 +104,7 @@ summary:hover { color: var(--text); }
 .rest-panel {
   position: sticky; bottom: 16px; z-index: 10; margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--surface-2); border: 1px solid var(--accent); border-radius: 14px; padding: 14px 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .6); animation: fadeUp .25s var(--ease) both;
+  box-shadow: var(--shadow-lg); animation: fadeUp .25s var(--ease) both;
 }
 .rest-panel .time { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--accent); }
 .rest-panel .bar { margin-top: 8px; width: 140px; }
@@ -123,13 +123,13 @@ summary:hover { color: var(--text); }
 .photo-box img { width: 100%; height: auto; }
 .photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
 .photo-gallery figure { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-.photo-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, .65); font-size: 11px; padding: 3px 6px; }
+.photo-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, .65); color: #fff; font-size: 11px; padding: 3px 6px; }
 
 /* ===== Frecuencia (heatmap) ===== */
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 4px; }
 .heat i { aspect-ratio: 1; min-width: 12px; border-radius: 3px; background: var(--surface-2); }
-.heat i.l1 { background: rgba(255, 77, 26, .35); }
-.heat i.l2 { background: rgba(255, 77, 26, .65); }
+.heat i.l1 { background: rgba(var(--accent-rgb), .35); }
+.heat i.l2 { background: rgba(var(--accent-rgb), .65); }
 .heat i.l3 { background: var(--accent); }
 .heat-legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-top: 10px; }
 
@@ -153,7 +153,7 @@ summary:hover { color: var(--text); }
 .steps { counter-reset: s; display: grid; gap: 10px; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 14px; }
 .steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
-.tip { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(255, 59, 48, .08); border: 1px solid rgba(255, 59, 48, .25); font-size: 14px; }
+.tip { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(var(--danger-rgb), .08); border: 1px solid rgba(var(--danger-rgb), .25); font-size: 14px; }
 .tip b { color: var(--danger); }
 
 .train-ex-top { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }

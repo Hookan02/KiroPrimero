@@ -61,7 +61,13 @@ IT.background = (function () {
       for (const p of parts) {
         const tw = 0.6 + 0.4 * Math.sin(p.ph * 3);
         ctx.beginPath();
-        ctx.fillStyle = p.hot ? 'rgba(255,' + Math.round(p.g) + ',26,' + (p.a * tw).toFixed(3) + ')' : 'rgba(255,255,255,' + (p.a * tw * 0.45).toFixed(3) + ')';
+        // En modo claro las chispas blancas no se verían: se usan tonos naranja más oscuros
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        if (light) {
+          ctx.fillStyle = 'rgba(217,' + Math.round(p.g - 20) + ',11,' + (p.a * tw * 0.9).toFixed(3) + ')';
+        } else {
+          ctx.fillStyle = p.hot ? 'rgba(255,' + Math.round(p.g) + ',26,' + (p.a * tw).toFixed(3) + ')' : 'rgba(255,255,255,' + (p.a * tw * 0.45).toFixed(3) + ')';
+        }
         ctx.arc(p.x, p.y, p.r, 0, 6.2832);
         ctx.fill();
       }
@@ -79,6 +85,7 @@ IT.background = (function () {
     }
 
     window.addEventListener('resize', resize);
+    document.addEventListener('themechange', () => { if (!animate) draw(); });
     resize();
     if (animate) {
       raf = requestAnimationFrame(step);

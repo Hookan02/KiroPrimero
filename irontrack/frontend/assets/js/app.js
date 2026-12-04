@@ -23,6 +23,7 @@ IT.app = (function () {
       '<nav class="nav">' + NAV.map(n => '<a class="nav-link' + (n.id === id ? ' active' : '') + '" href="#/' + n.id + '"' + (n.id === id ? ' aria-current="page"' : '') + '>' + IT.icon(n.icon) + n.label + '</a>').join('') + '</nav>' +
       '<div class="sidebar-foot">' +
       (live && id !== 'train' ? '<a class="live-pill" href="#/train"><span class="live-dot"></span>Entrenamiento en curso</a>' : '') +
+      IT.theme.buttonHTML('theme-toggle') +
       '<div class="user-chip"><div class="avatar">' + IT.esc((s.name || 'A').charAt(0).toUpperCase()) + '</div><div style="min-width:0"><strong>' + IT.esc(s.name || 'Atleta') + '</strong><small>' + IT.esc(s.goal) + '</small></div></div></div>';
   }
 
@@ -35,7 +36,7 @@ IT.app = (function () {
       '<button class="bn-link' + (moreActive ? ' active' : '') + '" data-more aria-label="Más secciones">' + IT.icon('more', 22) + '<span>Más</span></button>';
     IT.$('[data-more]').onclick = () => {
       const m = IT.modal.open({
-        title: 'Más', html: '<div class="stack">' + ['workouts', 'exercises', 'stats'].map(k => '<a class="card hoverable" style="display:flex;gap:12px;align-items:center" href="#/' + k + '" data-close>' + IT.icon(by(k).icon) + by(k).label + '</a>').join('') + '</div>'
+        title: 'Más', html: '<div class="stack">' + ['workouts', 'exercises', 'stats'].map(k => '<a class="card hoverable" style="display:flex;gap:12px;align-items:center" href="#/' + k + '" data-close>' + IT.icon(by(k).icon) + by(k).label + '</a>').join('') + IT.theme.buttonHTML('theme-toggle') + '</div>'
       });
       return m;
     };

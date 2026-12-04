@@ -12,9 +12,66 @@
   --ok: #3DDC84;
   --danger: #FF3B30;
   --radius: 12px;
+
+  /* Colores en formato "r, g, b" para poder usarlos con transparencia: rgba(var(--accent-rgb), .5) */
+  --accent-rgb: 255, 77, 26;
+  --ok-rgb: 61, 220, 132;
+  --danger-rgb: 255, 59, 48;
+  --on-accent: #fff;
+
+  /* Superficies translúcidas, sombras y fondo animado */
+  --card-bg: rgba(21, 21, 23, .95);
+  --sidebar-bg: rgba(21, 21, 23, .94);
+  --nav-bg: rgba(21, 21, 23, .96);
+  --overlay: rgba(0, 0, 0, .7);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, .6);
+  --grid-line: rgba(255, 255, 255, .018);
+  --vignette: rgba(0, 0, 0, .35);
+  --glow-a: .10;
+  --glow-b: .12;
+  --glow-b-color: #B3140A;
+  --ico-opacity: .05;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23A0A0A8' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  color-scheme: dark;
+
   --font-display: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ===== Modo claro ===== */
+[data-theme="light"] {
+  --bg: #F3F3F5;
+  --surface: #FFFFFF;
+  --surface-2: #EDEDF1;
+  --border: #D8D8DF;
+  --text: #17171A;
+  --muted: #5C5C66;
+  --accent: #C93509;          /* más oscuro que en modo noche para que el texto pequeño se lea bien sobre claro */
+  --accent-hover: #AE2D07;
+  --accent-soft: rgba(201, 53, 9, .08);
+  --accent-rgb: 201, 53, 9;
+  --ok: #137A42;
+  --ok-rgb: 19, 122, 66;
+  --danger: #C0281F;
+  --danger-rgb: 192, 40, 31;
+  --on-accent: #fff;
+
+  --card-bg: rgba(255, 255, 255, .96);
+  --sidebar-bg: rgba(255, 255, 255, .94);
+  --nav-bg: rgba(255, 255, 255, .96);
+  --overlay: rgba(20, 20, 28, .45);
+  --shadow-md: 0 8px 24px rgba(20, 20, 40, .10);
+  --shadow-lg: 0 10px 30px rgba(20, 20, 40, .18);
+  --grid-line: rgba(0, 0, 0, .035);
+  --vignette: rgba(0, 0, 0, .05);
+  --glow-a: .16;
+  --glow-b: .12;
+  --glow-b-color: #FFB38A;
+  --ico-opacity: .07;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235C5C66' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

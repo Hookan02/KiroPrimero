@@ -182,11 +182,16 @@ IT.planner = (function () {
   function guide(o, g, focus, freqTarget) {
     const lines = [];
     lines.push('Plan de ' + o.days + ' días por semana para ' + g.label.toLowerCase() + ' (nivel ' + o.level + ', ' + (o.equip === 'gym' ? 'gimnasio' : 'en casa') + ', unos ' + o.minutes + ' minutos por sesión).');
-    if (o.weight && o.target) {
-      const diff = Math.round((o.target - o.weight) * 10) / 10;
-      let t = 'Punto de partida: ' + IT.fmtNum(o.weight) + ' kg. Objetivo: ' + IT.fmtNum(o.target) + ' kg (' + (diff > 0 ? '+' : '') + IT.fmtNum(diff) + ' kg).';
-      if (o.goal === 'masa' && diff > 0) t += ' Como referencia, un ritmo prudente de ganancia suele ser de 0,25 a 1 kg al mes: más rápido al principio y más lento con los años de entrenamiento.';
-      if (o.goal === 'definicion' && diff < 0) t += ' Como referencia, un ritmo prudente de pérdida es de entre el 0,5% y el 1% de tu peso corporal por semana.';
+    if (o.weight && (o.target || o.keep)) {
+      const diff = o.keep ? 0 : Math.round((o.target - o.weight) * 10) / 10;
+      let t;
+      if (diff === 0) {
+        t = 'Punto de partida: ' + IT.fmtNum(o.weight) + ' kg. Objetivo: mantener tu peso actual. Para mantenerlo, come aproximadamente lo que gastas y pésate una vez por semana, en las mismas condiciones.';
+      } else {
+        t = 'Punto de partida: ' + IT.fmtNum(o.weight) + ' kg. Objetivo: ' + IT.fmtNum(o.target) + ' kg (' + (diff > 0 ? '+' : '') + IT.fmtNum(diff) + ' kg).';
+        if (o.goal === 'masa' && diff > 0) t += ' Como referencia, un ritmo prudente de ganancia suele ser de 0,25 a 1 kg al mes: más rápido al principio y más lento con los años de entrenamiento.';
+        if (o.goal === 'definicion' && diff < 0) t += ' Como referencia, un ritmo prudente de pérdida es de entre el 0,5% y el 1% de tu peso corporal por semana.';
+      }
       t += ' Registra tu peso en Progreso para ver cómo evoluciona.';
       lines.push(t);
     }

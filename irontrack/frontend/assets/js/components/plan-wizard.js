@@ -11,7 +11,7 @@ IT.planWizard = {
     const settings = IT.settings.get();
     const lastWeight = IT.analytics.latestBody('weight');
     const S = {
-      step: 0, goal: null, level: null, days: 4, minutes: 60, equip: 'gym', focus: [], plan: null, name: '',
+      step: 0, goal: null, goalAuto: false, keep: false, level: null, days: 4, minutes: 60, equip: 'gym', focus: [], plan: null, name: '',
       userName: settings.name || '',
       weight: lastWeight ? String(lastWeight.weight) : '',
       target: settings.targetWeight ? String(settings.targetWeight) : ''
@@ -32,20 +32,37 @@ IT.planWizard = {
     const box = IT.$('#pw', m.body);
     const cur = () => STEPS[S.step];
 
-    const opt = (group, value, title, desc, active) =>
-      '<button type="button" class="opt' + (active ? ' active' : '') + '" data-group="' + group + '" data-value="' + value + '" aria-pressed="' + !!active + '"><b>' + title + '</b><span>' + desc + '</span></button>';
+    // Deduce el objetivo a partir de los pesos: sube -> masa, baja -> definición, igual o "solo mantener" -> mantenimiento
+    function infer() {
+      const w = IT.num(S.weight), t = IT.num(S.target);
+      if (S.keep && w) return 'salud';
+      if (!w || !t) return null;
+      const diff = t - w;
+      if (Math.abs(diff) < 0.5) return 'salud';
+      return diff > 0 ? 'masa' : 'definicion';
+    }
+    const INFER_TEXT = { masa: 'ganar masa muscular', definicion: 'definición (perder grasa)', salud: 'salud y mantenimiento' };
+
+    const opt = (group, value, title, desc, active, badge) =>
+      '<button type="button" class="opt' + (active ? ' active' : '') + '" data-group="' + group + '" data-value="' + value + '" aria-pressed="' + !!active + '"><b>' + title + (badge ? ' <span class="badge">' + badge + '</span>' : '') + '</b><span>' + desc + '</span></button>';
     const chip = (group, value, label, active) =>
       '<button type="button" class="chip' + (active ? ' active' : '') + '" data-group="' + group + '" data-value="' + value + '" aria-pressed="' + !!active + '">' + label + '</button>';
 
     // Resumen y avisos de coherencia entre objetivo y pesos
     function weightNote() {
       const w = IT.num(S.weight), t = IT.num(S.target);
-      if (!w || !t) return '';
-      const diff = Math.round((t - w) * 10) / 10;
-      const sign = diff > 0 ? '+' : '';
-      let html = '<p class="hint" style="margin-bottom:12px">Partes de <b>' + IT.fmtNum(w) + ' kg</b> y tu objetivo es <b>' + IT.fmtNum(t) + ' kg</b> (' + sign + IT.fmtNum(diff) + ' kg).</p>';
-      if (S.goal === 'definicion' && diff >= 0) html += '<p class="tip" style="margin-bottom:12px">Elegiste definición, pero tu peso objetivo no es menor que el actual. Si quieres, vuelve atrás y ajusta el peso objetivo.</p>';
-      if (S.goal === 'masa' && diff <= 0) html += '<p class="tip" style="margin-bottom:12px">Elegiste ganar masa, pero tu peso objetivo no es mayor que el actual. Si quieres, vuelve atrás y ajusta el peso objetivo.</p>';
+      if (!w) return '';
+      let html = '';
+      if (S.keep) {
+        html = '<p class="hint" style="margin-bottom:12px">Partes de <b>' + IT.fmtNum(w) + ' kg</b> y tu objetivo es <b>mantener tu peso</b>.</p>';
+      } else if (t) {
+        const diff = Math.round((t - w) * 10) / 10;
+        html = '<p class="hint" style="margin-bottom:12px">Partes de <b>' + IT.fmtNum(w) + ' kg</b> y tu objetivo es <b>' + IT.fmtNum(t) + ' kg</b> (' + (diff > 0 ? '+' : '') + IT.fmtNum(diff) + ' kg).</p>';
+      }
+      const inf = infer();
+      if (inf && (S.goal === 'masa' || S.goal === 'definicion') && inf !== S.goal) {
+        html += '<p class="tip" style="margin-bottom:12px">Elegiste ' + INFER_TEXT[S.goal] + ', pero tus pesos indican ' + INFER_TEXT[inf] + '. Si quieres, vuelve atrás y ajusta el objetivo o los pesos.</p>';
+      }
       return html;
     }
 
@@ -56,11 +73,15 @@ IT.planWizard = {
           '<p class="hint" style="margin-bottom:14px">Así el plan y tu progreso parten de datos reales. Los puedes cambiar cuando quieras desde Perfil y Progreso. Los pesos son opcionales.</p>' +
           '<div class="field"><label for="pw-user">Tu nombre</label><input type="text" id="pw-user" maxlength="30" placeholder="Cómo quieres que te llame" value="' + IT.esc(S.userName) + '"></div>' +
           '<div class="grid-fields"><div class="field"><label for="pw-w">Peso actual (kg)</label><input type="number" id="pw-w" step="0.1" min="20" max="300" inputmode="decimal" value="' + IT.esc(S.weight) + '"></div>' +
-          '<div class="field"><label for="pw-t">Peso objetivo (kg)</label><input type="number" id="pw-t" step="0.1" min="20" max="300" inputmode="decimal" value="' + IT.esc(S.target) + '"></div></div>';
+          '<div class="field"><label for="pw-t">Peso objetivo (kg)</label><input type="number" id="pw-t" step="0.1" min="20" max="300" inputmode="decimal" value="' + IT.esc(S.target) + '"' + (S.keep ? ' disabled' : '') + '></div></div>' +
+          '<label class="check" style="margin-bottom:8px"><input type="checkbox" id="pw-keep"' + (S.keep ? ' checked' : '') + '> Solo quiero mantener mi peso actual</label>' +
+          '<p class="hint">Si tu peso objetivo es mayor que el actual, el plan se orienta a ganar masa. Si es menor, a definición. Si solo quieres mantenerte, marca la casilla y no hace falta peso objetivo.</p>';
       }
       if (k === 'goal') {
-        return '<h3 class="pw-q">¿Cuál es tu objetivo?</h3><div class="opt-grid">' +
-          Object.keys(P.GOALS).map(g => opt('goal', g, P.GOALS[g].label, P.GOALS[g].desc, S.goal === g)).join('') + '</div>';
+        const sug = infer();
+        return '<h3 class="pw-q">¿Cuál es tu objetivo?</h3>' +
+          (sug ? '<p class="hint" style="margin-bottom:12px">Según tus pesos, te sugerimos <b>' + INFER_TEXT[sug] + '</b>. Puedes cambiarlo si tu objetivo es otro, por ejemplo ganar fuerza.</p>' : '') +
+          '<div class="opt-grid">' + Object.keys(P.GOALS).map(g => opt('goal', g, P.GOALS[g].label, P.GOALS[g].desc, S.goal === g, sug === g ? 'Sugerido' : '')).join('') + '</div>';
       }
       if (k === 'level') {
         return '<h3 class="pw-q">¿Qué nivel tienes?</h3><div class="opt-grid">' +
@@ -113,7 +134,7 @@ IT.planWizard = {
     function generate() {
       S.plan = P.build({
         goal: S.goal, level: S.level, days: S.days, minutes: S.minutes, equip: S.equip, focus: S.focus,
-        weight: IT.num(S.weight), target: IT.num(S.target)
+        weight: IT.num(S.weight), target: IT.num(S.target), keep: S.keep
       });
       if (!S.name) S.name = 'Plan ' + P.GOALS[S.goal].short.toLowerCase() + ' · ' + S.days + ' días';
     }
@@ -126,11 +147,21 @@ IT.planWizard = {
       if (inT.validity && inT.validity.badInput) return 'El peso objetivo no es un número válido.';
       S.userName = (IT.$('#pw-user', box).value || '').trim();
       S.weight = (inW.value || '').trim();
-      S.target = (inT.value || '').trim();
+      S.keep = !!IT.$('#pw-keep', box).checked;
+      S.target = S.keep ? '' : (inT.value || '').trim();
       const w = IT.num(S.weight), t = IT.num(S.target);
       if (S.weight && (w == null || w < 20 || w > 300)) return 'El peso actual debe estar entre 20 y 300 kg.';
       if (S.target && (t == null || t < 20 || t > 300)) return 'El peso objetivo debe estar entre 20 y 300 kg.';
+      if (S.keep && !w) return 'Para mantener tu peso, indica tu peso actual.';
+      if (w && !t && !S.keep) return 'Indica tu peso objetivo, o marca "Solo quiero mantener mi peso actual".';
       return '';
+    }
+
+    // Aplica la sugerencia de objetivo, salvo que la persona ya haya elegido uno a mano
+    function applyInference() {
+      const g = infer();
+      if (g && (!S.goal || S.goalAuto)) { S.goal = g; S.goalAuto = true; }
+      else if (!g && S.goalAuto) { S.goal = null; S.goalAuto = false; }
     }
 
     // Guarda el punto de partida en el perfil y en el registro de peso
@@ -138,7 +169,8 @@ IT.planWizard = {
       const patch = { goal: GOAL_TO_PROFILE[S.goal] };
       if (S.userName) patch.name = S.userName;
       const t = IT.num(S.target);
-      if (t) patch.targetWeight = t;
+      if (S.keep && IT.num(S.weight)) patch.targetWeight = IT.num(S.weight); // mantener = el objetivo es el peso actual
+      else if (t) patch.targetWeight = t;
       IT.settings.set(patch);
 
       const w = IT.num(S.weight);
@@ -155,7 +187,7 @@ IT.planWizard = {
       if (!name) { IT.$('.form-error', box).textContent = 'Ponle un nombre a la rutina.'; return; }
       const routine = IT.db.routines.add({
         name: name, fav: false, guide: S.plan.guide,
-        plan: { goal: S.goal, level: S.level, days: S.days, minutes: S.minutes, equip: S.equip, focus: S.focus, weight: IT.num(S.weight), target: IT.num(S.target) },
+        plan: { goal: S.goal, level: S.level, days: S.days, minutes: S.minutes, equip: S.equip, focus: S.focus, weight: IT.num(S.weight), target: S.keep ? IT.num(S.weight) : IT.num(S.target), keep: S.keep },
         days: S.plan.days.map(d => ({ name: d.name, items: d.items.map(i => ({ exId: i.exId, sets: i.sets, reps: i.reps, rest: i.rest, range: i.range, priority: i.priority })) }))
       });
       if (!routine) return;
@@ -171,7 +203,8 @@ IT.planWizard = {
       const o = e.target.closest('[data-group]');
       if (o) {
         const g = o.dataset.group, v = o.dataset.value;
-        if (g === 'goal' || g === 'level' || g === 'equip') S[g] = v;
+        if (g === 'goal') { S.goal = v; S.goalAuto = false; } // una elección manual manda sobre la sugerencia
+        if (g === 'level' || g === 'equip') S[g] = v;
         if (g === 'days' || g === 'minutes') S[g] = Number(v);
         if (g === 'preset') S.focus = PRESETS.filter(p => p.id === v)[0].zones.slice();
         if (g === 'focus') {
@@ -192,7 +225,7 @@ IT.planWizard = {
         S.step--; paint();
       }
       if (a === 'next') {
-        if (cur() === 'start') { const msg = readStart(); if (msg) { err.textContent = msg; return; } }
+        if (cur() === 'start') { const msg = readStart(); if (msg) { err.textContent = msg; return; } applyInference(); }
         if (cur() === 'goal' && !S.goal) { err.textContent = 'Elige un objetivo para continuar.'; return; }
         if (cur() === 'level' && !S.level) { err.textContent = 'Elige tu nivel para continuar.'; return; }
         S.step++;
@@ -201,6 +234,14 @@ IT.planWizard = {
       }
       if (a === 'save') save(false);
       if (a === 'train') save(true);
+    });
+
+    // Al marcar «solo mantener», el peso objetivo no hace falta
+    box.addEventListener('change', e => {
+      if (e.target.id !== 'pw-keep') return;
+      const t = IT.$('#pw-t', box);
+      t.disabled = e.target.checked;
+      if (e.target.checked) t.value = '';
     });
 
     paint();
