@@ -106,21 +106,12 @@
   .bg-ico { opacity: calc(var(--ico-opacity) * .8); }
 }
 
-/* ===== Interruptor de tema (claro / oscuro) ===== */
+/* ===== Interruptor de tema (solo icono, en la barra lateral del ordenador) ===== */
 .theme-toggle {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-  padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); color: var(--text);
-  font-weight: 500; font-size: 14px; background: transparent;
-  transition: background .2s var(--ease), border-color .2s var(--ease);
+  display: inline-flex; align-items: center; padding: 0; border: 0; background: transparent; border-radius: 99px;
+  justify-self: start; margin-left: 4px; cursor: pointer;
 }
-.theme-toggle:hover { background: var(--surface-2); border-color: var(--muted); }
-
-/* Etiqueta: las dos frases en la misma celda, se cruzan con un fundido */
-.ts-label { display: grid; }
-.ts-label > span { grid-area: 1 / 1; transition: opacity .3s var(--ease), transform .3s var(--ease); }
-.ts-label .l-light { opacity: 0; transform: translateY(6px); }
-html[data-theme="light"] .ts-label .l-light { opacity: 1; transform: none; }
-html[data-theme="light"] .ts-label .l-dark { opacity: 0; transform: translateY(-6px); }
+.theme-toggle:hover .ts-track { border-color: var(--muted); }
 
 /* Pista y bolita */
 .ts-track {
@@ -142,6 +133,47 @@ html[data-theme="light"] .ts-knob { transform: translateX(24px); }
 .ts-knob .i-sun { opacity: 0; transform: rotate(-90deg) scale(.4); }
 html[data-theme="light"] .ts-knob .i-moon { opacity: 0; transform: rotate(90deg) scale(.4); }
 html[data-theme="light"] .ts-knob .i-sun { opacity: 1; transform: none; }
+
+/* ===== Barra superior del móvil: logo + menú de tema (Automático / Claro / Oscuro) ===== */
+.topbar { display: none; }
+.topbar-logo { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: .08em; line-height: 1; }
+.topbar-logo span { color: var(--accent); }
+
+.theme-menu-wrap { position: relative; }
+.theme-menu-btn {
+  position: relative; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--text); background: transparent;
+  transition: background .2s var(--ease), border-color .2s var(--ease), transform .1s var(--ease);
+}
+.theme-menu-btn:hover { background: var(--surface-2); }
+.theme-menu-btn:active { transform: scale(.94); }
+/* Icono según la preferencia: automático (círculo mitad y mitad), sol o luna; se giran y cruzan al cambiar */
+.tm-i { position: absolute; display: grid; place-items: center; opacity: 0; transform: rotate(-90deg) scale(.5); transition: opacity .25s var(--ease), transform .45s var(--ease); }
+html[data-theme-pref="auto"] .tm-auto, html[data-theme-pref="light"] .tm-light, html[data-theme-pref="dark"] .tm-dark { opacity: 1; transform: none; }
+
+.theme-menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 8px); min-width: 190px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg); z-index: 40;
+}
+.theme-menu-wrap.open .theme-menu { display: grid; gap: 2px; animation: fadeUp .18s var(--ease) both; }
+.theme-menu [data-theme-choice] {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 9px;
+  color: var(--text); font-size: 15px; text-align: left; transition: background .15s var(--ease), color .15s var(--ease);
+}
+.theme-menu [data-theme-choice]:hover { background: var(--surface-2); }
+.theme-menu [data-theme-choice][aria-checked="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.theme-menu .tm-tick { margin-left: auto; opacity: 0; transition: opacity .15s var(--ease); }
+.theme-menu [aria-checked="true"] .tm-tick { opacity: 1; }
+
+@media (max-width: 900px) {
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 12px 0 16px;
+    background: var(--nav-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+  }
+  .main { padding-top: calc(56px + env(safe-area-inset-top)); }
+  .theme-toggle { display: none; } /* en el móvil el tema se cambia desde la barra superior */
+}
 
 /* Cambio de tema: el nuevo se revela en círculo (View Transitions API) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

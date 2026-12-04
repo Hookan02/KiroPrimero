@@ -6,8 +6,16 @@
   <meta name="theme-color" content="#0B0B0C">
   <title>IRONTRACK</title>
   <script>
-    /* Aplica el tema guardado antes de pintar, para evitar el parpadeo */
-    try { if (JSON.parse(localStorage.getItem('irontrack.theme')) === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { /* modo oscuro por defecto */ }
+    /* Aplica el tema antes de pintar, para evitar el parpadeo:
+       primero la elección guardada; si no hay, el tema del sistema; si tampoco, oscuro. */
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem('irontrack.theme')); } catch (e) { /* sin elección guardada */ }
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +29,7 @@
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
   <main class="main" id="main" tabindex="-1"></main>
+  <header class="topbar" id="topbar"></header>
   <nav class="bottom-nav" id="bottom-nav" aria-label="Navegación móvil"></nav>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 

@@ -36,17 +36,22 @@ IT.app = (function () {
       '<button class="bn-link' + (moreActive ? ' active' : '') + '" data-more aria-label="Más secciones">' + IT.icon('more', 22) + '<span>Más</span></button>';
     IT.$('[data-more]').onclick = () => {
       const m = IT.modal.open({
-        title: 'Más', html: '<div class="stack">' + ['workouts', 'exercises', 'stats'].map(k => '<a class="card hoverable" style="display:flex;gap:12px;align-items:center" href="#/' + k + '" data-close>' + IT.icon(by(k).icon) + by(k).label + '</a>').join('') + IT.theme.buttonHTML('theme-toggle') + '</div>'
+        title: 'Más', html: '<div class="stack">' + ['workouts', 'exercises', 'stats'].map(k => '<a class="card hoverable" style="display:flex;gap:12px;align-items:center" href="#/' + k + '" data-close>' + IT.icon(by(k).icon) + by(k).label + '</a>').join('') + '</div>'
       });
       return m;
     };
+  }
+
+  // Barra superior del móvil: logo + menú de tema
+  function drawTopbar() {
+    IT.$('#topbar').innerHTML = '<a class="topbar-logo" href="#/dashboard" aria-label="IRONTRACK, ir al Dashboard">IRON<span>TRACK</span></a>' + IT.theme.menuHTML();
   }
 
   function show() {
     const id = routeId();
     if (current && IT.pages[current] && IT.pages[current].destroy) IT.pages[current].destroy();
     current = id;
-    drawSidebar(id); drawBottom(id);
+    drawSidebar(id); drawBottom(id); drawTopbar();
     document.title = 'IRONTRACK · ' + NAV.find(n => n.id === id).label;
 
     const main = IT.$('#main');
